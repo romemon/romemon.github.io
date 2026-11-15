@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romemon — Il gioco di ruolo in romanesco</title>
+<meta name="description" content="Romemon: il gioco di ruolo in romanesco, da Trastevere a mezza Italia. Scaricalo gratis su Android.">
+<meta name="theme-color" content="#0d0a07">
+<meta property="og:title" content="Romemon — Il gioco di ruolo in romanesco">
+<meta property="og:description" content="Roma nun se acchiappa in un giorno. Scarica Romemon, gratis e senza pubblicità!">
+<meta property="og:image" content="img/hero.webp">
+<link rel="icon" href="icona.jpg">
+<style>
+  :root{--oro:#f3c14b;--oro2:#ffe08a;--bg:#0d0a07;--card:#1a130c;--bordo:#f3c14b40;--testo:#fff4e0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--testo);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(900px 500px at 50% -5%,#5a3a1466,transparent 70%),
+               radial-gradient(700px 500px at 100% 40%,#7a2a1022,transparent 70%),var(--bg)}
+
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:#0d0a07cc;border-bottom:1px solid var(--bordo)}
+  .nav{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:9px 18px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:2px;color:var(--oro)}
+  .brand img{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--oro)}
+  .cta-mini{font-size:.8rem;font-weight:700;text-decoration:none;color:#2a1700;background:linear-gradient(180deg,var(--oro2),var(--oro));
+    padding:8px 16px;border-radius:999px;box-shadow:0 2px 10px #f3c14b40}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+  .hero{display:grid;gap:18px;align-items:center;padding:30px 0 10px;text-align:center}
+  .scritta{width:min(560px,92%);margin:0 auto;filter:drop-shadow(0 4px 18px #f3c14b30)}
+  .phone{position:relative;width:min(300px,72%);margin:6px auto 0}
+  .phone::before{content:"";position:absolute;inset:-6% -10%;background:radial-gradient(closest-side,#f3a32b55,transparent);z-index:-1}
+  .phone img{width:100%;height:auto;border-radius:30px;border:3px solid var(--oro);box-shadow:0 20px 60px #000c,0 0 0 8px #f3c14b14}
+
+  .sep{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--oro);margin:34px 0 22px;font-size:1.05rem;
+    font-weight:800;letter-spacing:3px;text-transform:uppercase;text-align:center}
+  .sep::before,.sep::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,transparent,var(--oro))}
+  .sep::after{transform:scaleX(-1)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .col{background:linear-gradient(180deg,#22180e,var(--card));border:1px solid var(--bordo);border-radius:20px;padding:16px 12px 18px;
+    display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px #0008}
+  .plat{text-align:center;font-size:.72rem;text-transform:uppercase;letter-spacing:2.5px;color:var(--oro);font-weight:800}
+  .titolo{text-align:center;font-weight:800;font-size:1.05rem;margin-top:4px}
+  .desc{font-size:.78rem;text-align:center;opacity:.75;line-height:1.35;min-height:3.4em}
+  .tag{display:inline-block;font-size:.58rem;background:var(--oro);color:#2a1700;border-radius:6px;padding:1px 6px;margin-left:5px;
+    vertical-align:middle;font-weight:800;letter-spacing:.5px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:14px;padding:11px 8px;
+    color:#fff;background:#000;border:1.5px solid #9a9a9a;min-height:58px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #f3c14b30}
+  .btn svg{width:26px;height:26px;flex:none}
+  .btn small{display:block;font-size:.62rem;opacity:.85;line-height:1.1}
+  .btn b{display:block;font-size:1rem;line-height:1.15}
+  .btn.off{pointer-events:none;opacity:.45;border-style:dashed}
+  .div{height:1px;background:linear-gradient(90deg,transparent,#f3c14b40,transparent);margin:6px 0}
+
+  .num{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+  .num div{background:var(--card);border:1px solid var(--bordo);border-radius:16px;padding:14px 4px}
+  .num b{display:block;font-size:1.6rem;color:var(--oro2);line-height:1.1}
+  .num span{font-size:.7rem;opacity:.75;text-transform:uppercase;letter-spacing:1px}
+
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .feat div{background:var(--card);border:1px solid var(--bordo);border-radius:16px;padding:14px}
+  .feat h3{font-size:.95rem;color:var(--oro);margin-bottom:4px}
+  .feat p{font-size:.82rem;opacity:.8}
+
+  .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 20px;margin:0 -18px;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal img{flex:none;width:min(230px,62vw);height:auto;scroll-snap-align:center;border-radius:18px;border:2px solid var(--bordo);box-shadow:0 10px 28px #000a}
+
+  footer{text-align:center;font-size:.78rem;opacity:.55;padding:34px 18px 40px}
+
+  @media(min-width:760px){
+    .hero{grid-template-columns:1.1fr .9fr;text-align:left;padding-top:50px}
+    .scritta{margin:0}
+    .phone{margin:0 auto}
+    .feat{grid-template-columns:repeat(4,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top"><img src="icona.jpg" alt="">ROMEMON</a>
+    <a class="cta-mini" href="#scarica">Scarica</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <img class="scritta" src="img/scritta.webp" alt="Il gioco di ruolo in romanesco, da Trastevere a mezza Italia">
+    <div class="phone"><img src="img/hero.webp" alt="Romemon — Roma nun se acchiappa in un giorno" width="540" height="990"></div>
+  </section>
+
+  <h2 class="sep" id="scarica">Scarica</h2>
+
+  <section class="cols">
+    <!-- SINISTRA: GOOGLE PLAY -->
+    <div class="col">
+      <div class="plat">Android</div>
+      <div class="titolo">Romemon</div>
+      <p class="desc">L'avventura de 'na vorta: gira Roma, acchiappa i Romemon e sfida le palestre!</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=it.romemon.gioco" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19L20 12z" fill="#34d27b"/></svg>
+        <span><small>Disponibile su</small><b>Google Play</b></span>
+      </a>
+      <div class="div"></div>
+      <div class="titolo">Romemon 3D <span class="tag">PRESTO</span></div>
+      <p class="desc">Roma in 3D: passeggia pe' le piazze vere e scoprila da vicino. Daje!</p>
+      <!-- Quando esce il 3D: togli class="off" e metti il link vero in href -->
+      <a class="btn off" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19L20 12z" fill="#34d27b"/></svg>
+        <span><small>In arrivo su</small><b>Google Play</b></span>
+      </a>
+    </div>
+
+    <!-- DESTRA: APP STORE -->
+    <div class="col">
+      <div class="plat">iPhone</div>
+      <div class="titolo">Romemon <span class="tag">PRESTO</span></div>
+      <p class="desc">L'avventura de 'na vorta: gira Roma, acchiappa i Romemon e sfida le palestre!</p>
+      <!-- Quando esce su App Store: togli class="off" e metti il link vero in href -->
+      <a class="btn off" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#2f8cff"/><path d="M8 17l8-10M10 7l7 10M7 14h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span><small>In arrivo su</small><b>App Store</b></span>
+      </a>
+      <div class="div"></div>
+      <div class="titolo">Romemon 3D <span class="tag">PRESTO</span></div>
+      <p class="desc">Roma in 3D: passeggia pe' le piazze vere e scoprila da vicino. Daje!</p>
+      <a class="btn off" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#2f8cff"/><path d="M8 17l8-10M10 7l7 10M7 14h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span><small>In arrivo su</small><b>App Store</b></span>
+      </a>
+    </div>
+  </section>
+
+  <h2 class="sep">Il gioco</h2>
+  <section class="num">
+    <div><b>147</b><span>Romemon</span></div>
+    <div><b>13</b><span>Leggendari</span></div>
+    <div><b>32</b><span>Medaglie</span></div>
+    <div><b>50+</b><span>Luoghi</span></div>
+  </section>
+
+  <h2 class="sep">Roma vera, giorno per giorno</h2>
+  <section class="feat">
+    <div><h3>Ora e meteo veri</h3><p>Di notte si accendono i lampioni, il meteo cambia e in montagna la neve arriva solo d'inverno.</p></div>
+    <div><h3>Feste e sagre</h3><p>Natale de Roma, Palio di Siena, Festa dei Ceri e tante altre, nelle loro date vere.</p></div>
+    <div><h3>Tutto in romanesco</h3><p>Dialoghi, usanze e tradizioni, con tanto affetto per Roma e per le regioni che visiti.</p></div>
+    <div><h3>Gratis, senza pubblicità</h3><p>Scarichi, giochi e basta. Niente fronzoli, solo Romemon.</p></div>
+  </section>
+
+  <h2 class="sep">Dentro il gioco</h2>
+  <section class="gal" aria-label="Schermate del gioco">
+    <img src="img/s2.webp" alt="Roma" loading="lazy">
+    <img src="img/s3.webp" alt="Stadio Olimpico" loading="lazy">
+    <img src="img/s4.webp" alt="Romemon leggendari" loading="lazy">
+    <img src="img/s5.webp" alt="Appennino" loading="lazy">
+    <img src="img/s6.webp" alt="Le usanze" loading="lazy">
+    <img src="img/s7.webp" alt="L'Impero" loading="lazy">
+    <img src="img/s8.webp" alt="Romedex" loading="lazy">
+  </section>
+
+</main>
+
+<footer>© Romemon · Roma nun se acchiappa in un giorno</footer>
+</body>
+</html>
