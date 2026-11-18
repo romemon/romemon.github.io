@@ -4,167 +4,583 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Romemon — Il gioco di ruolo in romanesco</title>
-<meta name="description" content="Romemon: il gioco di ruolo in romanesco, da Trastevere a mezza Italia. Scaricalo gratis su Android.">
-<meta name="theme-color" content="#0d0a07">
+<meta name="description" content="Romemon: il gioco di ruolo in romanesco, da Trastevere all'Appennino. Oltre 140 Romemon da acchiappà. Gratis su Android.">
+<meta name="theme-color" content="#140d0a">
 <meta property="og:title" content="Romemon — Il gioco di ruolo in romanesco">
-<meta property="og:description" content="Roma nun se acchiappa in un giorno. Scarica Romemon, gratis e senza pubblicità!">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:description" content="Roma nun se acchiappa in un giorno. Scarica Romemon, gratis su Google Play.">
+<meta property="og:image" content="https://romemon.github.io/copertina.jpg">
 <link rel="icon" href="icona.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--oro:#f3c14b;--oro2:#ffe08a;--bg:#0d0a07;--card:#1a130c;--bordo:#f3c14b40;--testo:#fff4e0}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--testo);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  img{display:block;max-width:100%}
-  a{color:inherit}
+:root{
+  --notte:#0f0a12; --porpora:#3c2a5e; --tramonto:#f0a050; --cotto:#c4643c; --cotto2:#93452a;
+  --oro:#f3c14b; --oro2:#ffe08a; --crema:#fff4e0; --fondo:#140d0a; --card:#1d140e; --bordo:#f3c14b33;
+  --sil:#1b1220; --ease-out:cubic-bezier(.16,1,.3,1);
+  --disp:'Cinzel', Georgia, serif; --ui:'Fredoka', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fondo)}
+body{background:var(--fondo);color:var(--crema);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-  .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(900px 500px at 50% -5%,#5a3a1466,transparent 70%),
-               radial-gradient(700px 500px at 100% 40%,#7a2a1022,transparent 70%),var(--bg)}
+/* ---------- header ---------- */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,32px);pointer-events:none}
+.site-header::before{content:"";position:absolute;inset:0 0 auto 0;height:170%;z-index:-1;background:linear-gradient(to bottom,rgba(10,6,4,.66),rgba(10,6,4,0))}
+.site-header > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:900;letter-spacing:.14em;font-size:1rem;color:#fff;text-shadow:0 1px 22px rgba(0,0,0,.55)}
+.brand img{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--oro);filter:drop-shadow(0 1px 10px rgba(0,0,0,.5))}
+.miglio{flex:1;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;text-shadow:0 1px 16px rgba(0,0,0,.6)}
+.miglio span{font-family:var(--disp);font-weight:700;font-size:.72rem;letter-spacing:.22em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.miglio i{display:block;width:100%;height:2px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.miglio i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--oro2))}
+.cta-mini{font-weight:700;font-size:.85rem;text-decoration:none;color:#2a1700;background:linear-gradient(180deg,var(--oro2),var(--oro));padding:8px 18px;border-radius:999px;box-shadow:0 2px 14px #f3c14b55;white-space:nowrap}
+@media(max-width:620px){.brand span{display:none}.miglio{max-width:200px}}
 
-  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    background:#0d0a07cc;border-bottom:1px solid var(--bordo)}
-  .nav{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:9px 18px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:2px;color:var(--oro)}
-  .brand img{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--oro)}
-  .cta-mini{font-size:.8rem;font-weight:700;text-decoration:none;color:#2a1700;background:linear-gradient(180deg,var(--oro2),var(--oro));
-    padding:8px 16px;border-radius:999px;box-shadow:0 2px 10px #f3c14b40}
+/* ---------- film: scene comuni ---------- */
+.scene{position:relative;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0}
+.cielo{background:linear-gradient(180deg,#2a1d4a 0%,#5a3466 30%,#c9605a 62%,#f0a050 82%,#ffd08a 100%)}
+.sole{position:absolute;left:62%;top:52%;width:22vmin;height:22vmin;border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffd27a 38%,rgba(255,170,80,.0) 70%);filter:blur(1px)}
+.stelle{opacity:.0}
+.stelle i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
+.colosseo{position:absolute;left:50%;bottom:0;width:min(1400px,150vw);transform:translateX(-50%);transform-origin:50% 100%}
+.colosseo svg{width:100%;height:auto;display:block}
+.terra{position:absolute;left:0;right:0;bottom:0;height:46%;
+  background-color:#5e4c41;
+  background-image:
+    radial-gradient(ellipse 46% 40% at 50% 50%,#8d7766 0 62%,transparent 66%),
+    radial-gradient(ellipse 46% 40% at 50% 50%,#7c6757 0 62%,transparent 66%);
+  background-size:46px 26px,46px 26px;background-position:0 0,23px 13px;
+  box-shadow:inset 0 30px 60px -10px rgba(20,10,20,.7)}
+.terra::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,20,40,.55),rgba(0,0,0,0) 40%,rgba(0,0,0,.25))}
 
-  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.wordmark{position:absolute;left:0;right:0;top:20vh;text-align:center;z-index:3}
+.wordmark h1{font-family:var(--disp);font-weight:900;font-size:clamp(3.2rem,13vw,11rem);line-height:1;letter-spacing:.06em;white-space:nowrap;
+  filter:drop-shadow(0 6px 0 rgba(60,30,10,.55)) drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.wordmark h1 .ch{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .01em .06em}
+.wordmark h1 .ch b{display:inline-block;font-weight:900;color:transparent;
+  background:linear-gradient(180deg,#fff2c0 0%,#f3c14b 48%,#b5832a 100%);-webkit-background-clip:text;background-clip:text}
+.wordmark p{margin-top:2.2vh;font-weight:600;font-size:clamp(1.05rem,2.6vw,1.6rem);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.6)}
 
-  .hero{display:grid;gap:18px;align-items:center;padding:30px 0 10px;text-align:center}
-  .scritta{width:min(560px,92%);margin:0 auto;filter:drop-shadow(0 4px 18px #f3c14b30)}
-  .phone{position:relative;width:min(300px,72%);margin:6px auto 0}
-  .phone::before{content:"";position:absolute;inset:-6% -10%;background:radial-gradient(closest-side,#f3a32b55,transparent);z-index:-1}
-  .phone img{width:100%;height:auto;border-radius:30px;border:3px solid var(--oro);box-shadow:0 20px 60px #000c,0 0 0 8px #f3c14b14}
+.beat{position:absolute;left:0;right:0;text-align:center;z-index:4;padding:0 18px;opacity:0}
+.beat::before{content:"";position:absolute;z-index:-1;inset:-60% 5%;background:radial-gradient(50% 50% at 50% 50%,rgba(10,5,8,.62),rgba(10,5,8,.3) 50%,transparent 75%)}
+.beat .k{font-family:var(--disp);font-weight:700;letter-spacing:.3em;font-size:clamp(.72rem,1.6vw,.95rem);color:var(--oro2)}
+.beat h2{font-family:var(--disp);font-weight:900;font-size:clamp(1.9rem,5.4vw,4.2rem);line-height:1.05;color:#fff;text-shadow:0 3px 30px rgba(0,0,0,.6);margin-top:.35em}
+.beat .n{margin-top:.8em;font-weight:600;font-size:clamp(.95rem,2vw,1.2rem);color:#ffe8c0}
 
-  .sep{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--oro);margin:34px 0 22px;font-size:1.05rem;
-    font-weight:800;letter-spacing:3px;text-transform:uppercase;text-align:center}
-  .sep::before,.sep::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,transparent,var(--oro))}
-  .sep::after{transform:scaleX(-1)}
+.trio{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,40px);z-index:3;pointer-events:none}
+.trio figure{display:flex;flex-direction:column;align-items:center}
+.trio img{height:clamp(140px,30vh,330px);width:auto;max-width:31vw;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+.trio figcaption{margin-top:6px;font-family:var(--disp);font-weight:700;font-size:clamp(.66rem,1.5vw,.95rem);letter-spacing:.14em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);text-align:center}
+#intro .trio{bottom:7vh}
+#intro .beat{top:13vh}
 
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .col{background:linear-gradient(180deg,#22180e,var(--card));border:1px solid var(--bordo);border-radius:20px;padding:16px 12px 18px;
-    display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px #0008}
-  .plat{text-align:center;font-size:.72rem;text-transform:uppercase;letter-spacing:2.5px;color:var(--oro);font-weight:800}
-  .titolo{text-align:center;font-weight:800;font-size:1.05rem;margin-top:4px}
-  .desc{font-size:.78rem;text-align:center;opacity:.75;line-height:1.35;min-height:3.4em}
-  .tag{display:inline-block;font-size:.58rem;background:var(--oro);color:#2a1700;border-radius:6px;padding:1px 6px;margin-left:5px;
-    vertical-align:middle;font-weight:800;letter-spacing:.5px}
-  .btn{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border-radius:14px;padding:11px 8px;
-    color:#fff;background:#000;border:1.5px solid #9a9a9a;min-height:58px;transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #f3c14b30}
-  .btn svg{width:26px;height:26px;flex:none}
-  .btn small{display:block;font-size:.62rem;opacity:.85;line-height:1.1}
-  .btn b{display:block;font-size:1rem;line-height:1.15}
-  .btn.off{pointer-events:none;opacity:.45;border-style:dashed}
-  .badge{display:block;width:100%;max-width:200px;margin:0 auto;transition:transform .15s,filter .15s}
-  .badge img{width:100%;height:auto}
-  .badge:hover{transform:translateY(-2px);filter:drop-shadow(0 6px 14px #f3c14b40)}
-  .badge.off{pointer-events:none;opacity:.35;filter:grayscale(1)}
-  .div{height:1px;background:linear-gradient(90deg,transparent,#f3c14b40,transparent);margin:6px 0}
+/* ---------- la strada (corsa orizzontale) ---------- */
+#strada{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--cielo-g,linear-gradient(180deg,#5a3466,#f0a050))}
+.track{position:absolute;top:0;left:0;height:100%;display:flex;width:max-content;will-change:transform}
+.tappa{position:relative;width:100vw;height:100%;flex:none}
+.tappa .sil{position:absolute;left:-6vw;right:-6vw;bottom:24%;height:46%;opacity:.92}
+.tappa .sil svg{width:100%;height:100%;display:block}
+.tappa .testo{position:absolute;top:15vh;left:clamp(18px,7vw,110px);right:clamp(18px,7vw,110px);z-index:3}
+.tappa .num{font-family:var(--disp);font-weight:900;font-size:clamp(3.2rem,10vw,8rem);line-height:.9;color:var(--oro);text-shadow:0 4px 0 rgba(70,30,10,.5),0 10px 40px rgba(0,0,0,.35)}
+.tappa h3{font-family:var(--disp);font-weight:900;font-size:clamp(1.4rem,3.8vw,3rem);letter-spacing:.04em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55);margin-top:.15em}
+.tappa p{max-width:30ch;margin-top:.6em;font-weight:600;font-size:clamp(1rem,1.9vw,1.25rem);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.tappa .mons{position:absolute;left:4vw;right:4vw;bottom:12%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,2.4vw,50px);z-index:4}
+.tappa .mons::before{content:"";position:absolute;left:8%;right:8%;bottom:-4%;height:70%;z-index:-1;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 60%,rgba(255,236,190,.34),rgba(255,236,190,.12) 55%,transparent 75%)}
+.tappa .mons img{height:clamp(120px,28vh,320px);width:auto;max-width:28vw;object-fit:contain;
+  filter:drop-shadow(0 0 2px rgba(255,240,210,.55)) drop-shadow(0 14px 12px rgba(0,0,0,.45));will-change:transform}
+.tappa .mons img:nth-child(2){height:clamp(140px,34vh,380px)}
+.strada-fondo{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:2;
+  background-color:#5e4c41;
+  background-image:radial-gradient(ellipse 46% 40% at 50% 50%,#8d7766 0 62%,transparent 66%),radial-gradient(ellipse 46% 40% at 50% 50%,#7c6757 0 62%,transparent 66%);
+  background-size:46px 26px,46px 26px;background-position:0 0,23px 13px}
+.strada-fondo::before{content:"";position:absolute;inset:0;background:var(--terra-tinta,linear-gradient(180deg,rgba(40,20,40,.55),rgba(0,0,0,.2)))}
+.strada-fondo::after{content:"";position:absolute;left:0;right:0;top:46%;height:6px;background:repeating-linear-gradient(90deg,rgba(255,232,170,.65) 0 70px,transparent 70px 140px)}
 
-  .num{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
-  .num div{background:var(--card);border:1px solid var(--bordo);border-radius:16px;padding:14px 4px}
-  .num b{display:block;font-size:1.6rem;color:var(--oro2);line-height:1.1}
-  .num span{font-size:.7rem;opacity:.75;text-transform:uppercase;letter-spacing:1px}
+/* ---------- notte e alba ---------- */
+#notte{background:radial-gradient(120% 80% at 50% 110%,#2a1838 0%,#140c1c 45%,#0b0710 100%)}
+#notte .stelle{opacity:1}
+.legg{position:absolute;left:2vw;right:2vw;bottom:9vh;display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,2vw,50px);z-index:3}
+.legg figure{max-width:31vw}
+.legg figure{position:relative;display:flex;flex-direction:column;align-items:center;opacity:0}
+.legg figure::before{content:"";position:absolute;left:50%;top:45%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(150,110,255,.38),rgba(120,60,200,.12) 45%,transparent 70%);z-index:-1}
+.legg figure:nth-child(2)::before{background:radial-gradient(circle,rgba(255,120,60,.4),rgba(200,60,30,.12) 45%,transparent 70%)}
+.legg img{height:clamp(150px,36vh,400px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 26px rgba(180,140,255,.35))}
+.legg figcaption{margin-top:6px;font-family:var(--disp);font-weight:700;font-size:clamp(.62rem,1.4vw,.9rem);letter-spacing:.12em;color:#efe6ff;text-align:center;text-shadow:0 2px 12px #000}
+#notte .beat{top:12vh}
 
-  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .feat div{background:var(--card);border:1px solid var(--bordo);border-radius:16px;padding:14px}
-  .feat h3{font-size:.95rem;color:var(--oro);margin-bottom:4px}
-  .feat p{font-size:.82rem;opacity:.8}
+#alba .cielo-notte{background:linear-gradient(180deg,#0b0710 0%,#1c1230 60%,#2a1838 100%)}
+#alba .cielo-alba{opacity:0;background:linear-gradient(180deg,#30285e 0%,#7c5c9a 30%,#e88a8a 60%,#ffc48a 82%,#fff0c8 100%)}
+#alba .monti{position:absolute;left:-5vw;right:-5vw;bottom:0;height:55%}
+#alba .monti svg{width:100%;height:100%;display:block}
+#alba .trio{bottom:6vh}
+#alba .trio img{height:clamp(160px,38vh,430px)}
+#alba .beat{top:13vh}
+#alba .velo{position:absolute;inset:0;background:var(--fondo);opacity:0;z-index:6;pointer-events:none}
 
-  .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 20px;margin:0 -18px;scrollbar-width:none}
-  .gal::-webkit-scrollbar{display:none}
-  .gal img{flex:none;width:min(230px,62vw);height:auto;scroll-snap-align:center;border-radius:18px;border:2px solid var(--bordo);box-shadow:0 10px 28px #000a}
+/* ---------- contenuto sotto il film ---------- */
+.section{position:relative;min-height:min(92vh,900px);display:flex;align-items:center;padding:clamp(70px,10vh,120px) clamp(18px,5vw,60px)}
+.wrap{width:100%;max-width:1080px;margin:0 auto}
+.section .wrap > *{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.section.in .wrap > *{opacity:1;transform:none}
+.section.in .wrap > *:nth-child(2){transition-delay:.09s}
+.section.in .wrap > *:nth-child(3){transition-delay:.18s}
+.section.in .wrap > *:nth-child(4){transition-delay:.27s}
+.kick{font-family:var(--disp);font-weight:700;letter-spacing:.3em;font-size:.85rem;color:var(--oro)}
+.big{font-family:var(--disp);font-weight:900;font-size:clamp(2.6rem,8vw,6.4rem);line-height:.98;margin-top:.2em;
+  background:linear-gradient(180deg,#fff2c0,#f3c14b 55%,#c08a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:38ch;margin-top:1rem;font-size:clamp(1.05rem,2vw,1.3rem);font-weight:500;color:#f3e3c8}
 
-  footer{text-align:center;font-size:.78rem;opacity:.55;padding:34px 18px 40px}
+#scarica{background:linear-gradient(180deg,var(--fondo),#1a100b);text-align:center}
+#scarica .lead{margin-left:auto;margin-right:auto}
+.play{position:relative;display:inline-block;margin-top:2.2rem;border-radius:18px;overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 1px #f3c14b66,0 10px 50px rgba(243,193,75,.35);transition:transform .25s var(--ease-out),box-shadow .25s}
+.play img{width:min(320px,76vw);height:auto}
+.play::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease-out)}
+.play:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #f3c14b,0 16px 60px rgba(243,193,75,.5)}
+.play:hover::after{transform:translateX(120%)}
+.play:active{transform:translateY(0) scale(.98)}
+.presto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;margin:2.6rem auto 0;text-align:left}
+.presto div{background:var(--card);border:1px dashed #f3c14b55;border-radius:16px;padding:14px 16px}
+.presto b{display:block;font-weight:700}
+.presto span{display:block;font-size:.85rem;opacity:.75}
+.presto em{display:inline-block;margin-bottom:6px;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#2a1700;background:var(--oro);border-radius:6px;padding:2px 7px}
 
-  @media(min-width:760px){
-    .hero{grid-template-columns:1.1fr .9fr;text-align:left;padding-top:50px}
-    .scritta{margin:0}
-    .phone{margin:0 auto}
-    .feat{grid-template-columns:repeat(4,1fr)}
-  }
+#numeri{background:#1a100b}
+.contatori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:2.2rem}
+.contatori div{border-top:1px solid var(--bordo);padding-top:14px}
+.contatori b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(2.4rem,7vw,5.4rem);line-height:1;color:var(--oro2)}
+.contatori span{font-weight:600;letter-spacing:.06em;opacity:.8}
+
+#roma{background:linear-gradient(180deg,#1a100b,#140d0a)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:2.4rem}
+.feat div{background:var(--card);border:1px solid var(--bordo);border-radius:20px;padding:22px}
+.feat h3{font-family:var(--disp);font-weight:900;font-size:1.15rem;color:var(--oro);letter-spacing:.03em}
+.feat p{margin-top:.4rem;opacity:.85}
+
+#social{min-height:min(70vh,640px);text-align:center;background:#140d0a}
+#social .lead{margin-left:auto;margin-right:auto}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:1.8rem;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:1.1rem;
+  color:#fff;background:linear-gradient(90deg,#7a2a8a,#c4643c,#f3c14b);box-shadow:0 10px 40px rgba(196,100,60,.35);transition:transform .2s var(--ease-out)}
+.ig:hover{transform:translateY(-2px)}
+.ig-logo{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.ig{background:#24161f;border:1px solid #f3c14b44;box-shadow:0 10px 40px rgba(182,42,168,.25)}
+footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;background:#140d0a}
+
+@media(max-width:720px){
+  .contatori{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .feat,.presto{grid-template-columns:1fr}
+  .tappa .testo{top:12vh}
+  .tappa .sil{bottom:24%;height:34%}
+  .tappa .mons{gap:0;left:0;right:0}
+  .tappa .mons img{max-width:40vw;height:clamp(150px,26vh,260px);margin:0 -5vw}
+  .tappa .mons img:nth-child(2){height:clamp(170px,30vh,300px);position:relative;z-index:1}
+}
+
+/* telefono in orizzontale: testo a sinistra, Romemon a destra */
+@media(max-height:520px) and (orientation:landscape){
+  .tappa .testo{top:16vh;right:52%}
+  .tappa .num{font-size:2.6rem}
+  .tappa h3{font-size:1.3rem}
+  .tappa p{font-size:.92rem}
+  .tappa .mons{left:46%;right:2vw;bottom:14%}
+  .tappa .mons img,.tappa .mons img:nth-child(2){height:42vh;max-width:16vw}
+  .wordmark{top:14vh}
+  #intro .beat,#notte .beat,#alba .beat{top:11vh}
+  .beat h2{font-size:1.7rem}
+}
+
+/* ---------- movimento ridotto: pagina ferma e completa ---------- */
+.rm .terra{transform:none!important}
+.rm .beat,.rm .legg figure{opacity:1}
+.rm #strada{height:auto}
+.rm .track{position:relative;flex-direction:column;width:100%}
+.rm .tappa{width:100%;height:100vh}
+.rm #alba .cielo-alba{opacity:1}
+.rm .section .wrap > *{opacity:1;transform:none;transition:none}
 </style>
 </head>
 <body>
-<div class="glow"></div>
 
-<header>
-  <div class="nav">
-    <a class="brand" href="#top"><img src="icona.jpg" alt="">ROMEMON</a>
-    <a class="cta-mini" href="#scarica">Scarica</a>
-  </div>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Romemon, inizio pagina"><img src="icona.jpg" alt=""><span>ROMEMON</span></a>
+  <div class="miglio" aria-hidden="true"><span id="miglioTxt">ROMA</span><i><b id="miglioBar"></b></i></div>
+  <a class="cta-mini" href="#scarica">Scarica</a>
 </header>
 
-<main class="wrap" id="top">
+<main id="top">
 
-  <section class="hero">
-    <img class="scritta" src="img/scritta.webp" alt="Il gioco di ruolo in romanesco, da Trastevere a mezza Italia">
-    <div class="phone"><img src="img/hero.webp" alt="Romemon — Roma nun se acchiappa in un giorno" width="540" height="990"></div>
-  </section>
+<!-- ===== INTRO: Colosseo al tramonto -> sampietrini ===== -->
+<section class="scene" id="intro" aria-label="Romemon">
+  <div class="layer cielo"></div>
+  <div class="sole"></div>
+  <div class="layer stelle" id="stelleIntro"></div>
+  <div class="colosseo" id="colosseo"></div>
+  <div class="wordmark">
+    <h1 id="wm" aria-label="Romemon">ROMEMON</h1>
+    <p>Roma nun se acchiappa in un giorno.</p>
+  </div>
+  <div class="terra" id="terra"></div>
+  <div class="beat" id="beatTrio">
+    <div class="k">ER PRIMO COMPAGNO</div>
+    <h2>Tre cuccioli. Uno solo è er tuo.</h2>
+  </div>
+  <div class="trio" id="trio">
+    <figure><img src="img/mon/l1.webp" alt="Lupetto"><figcaption>LUPETTO</figcaption></figure>
+    <figure><img src="img/mon/a1.webp" alt="Aquiletto"><figcaption>AQUILETTO</figcaption></figure>
+    <figure><img src="img/mon/c1.webp" alt="Cinghialino"><figcaption>CINGHIALINO</figcaption></figure>
+  </div>
+</section>
 
-  <h2 class="sep" id="scarica">Scarica</h2>
+<!-- ===== LA STRADA: otto tappe ===== -->
+<section id="strada" aria-label="Gli otto capitoli">
+  <div class="track" id="track"></div>
+</section>
 
-  <section class="cols">
-    <!-- SINISTRA: GOOGLE PLAY -->
-    <div class="col">
-      <div class="plat">Android</div>
-      <div class="titolo">Romemon</div>
-      <p class="desc">L'avventura de 'na vorta: gira Roma, acchiappa i Romemon e sfida le palestre!</p>
-      <a class="badge" href="https://play.google.com/store/apps/details?id=it.romemon.gioco" rel="noopener"><img src="img/googleplay.png" alt="Scarica Romemon su Google Play" width="524" height="158"></a>
-      <div class="div"></div>
-      <div class="titolo">Romemon 3D <span class="tag">PRESTO</span></div>
-      <p class="desc">Roma in 3D: passeggia pe' le piazze vere e scoprila da vicino. Daje!</p>
-      <!-- Quando esce il 3D: togli class="off" e metti il link vero in href -->
-      <a class="badge off" href="#" aria-disabled="true" tabindex="-1"><img src="img/googleplay.png" alt="Scarica Romemon su Google Play" width="524" height="158"></a>
+<!-- ===== NOTTE: i leggendari ===== -->
+<section class="scene" id="notte" aria-label="I leggendari">
+  <div class="layer stelle" id="stelleNotte"></div>
+  <div class="beat" id="beatNotte">
+    <div class="k">XIII LEGGENDARI</div>
+    <h2>Certi nun se fanno vede de giorno.</h2>
+  </div>
+  <div class="legg" id="legg">
+    <figure><img src="img/mon/bocca.webp" alt="Bocca de la Verità"><figcaption>BOCCA DE LA VERITÀ</figcaption></figure>
+    <figure><img src="img/mon/drago.webp" alt="Drago de San Silvestro"><figcaption>DRAGO DE SAN SILVESTRO</figcaption></figure>
+    <figure><img src="img/mon/fantasma.webp" alt="Fantasma de Nerone"><figcaption>FANTASMA DE NERONE</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== ALBA su la Majella ===== -->
+<section class="scene" id="alba" aria-label="Le quarte evoluzioni">
+  <div class="layer cielo-notte"></div>
+  <div class="layer cielo-alba" id="cieloAlba"></div>
+  <div class="monti" id="monti"></div>
+  <div class="beat" id="beatAlba">
+    <div class="k">QUARTA EVOLUZIONE</div>
+    <h2>Da cucciolo a Imperatore.</h2>
+  </div>
+  <div class="trio" id="trioAlba">
+    <figure><img src="img/mon/l4.webp" alt="Lupa de Foco"><figcaption>LUPA DE FOCO</figcaption></figure>
+    <figure><img src="img/mon/a4.webp" alt="Aquila Imperiale"><figcaption>AQUILA IMPERIALE</figcaption></figure>
+    <figure><img src="img/mon/c4.webp" alt="Cinghialone Corazzato"><figcaption>CINGHIALONE CORAZZATO</figcaption></figure>
+  </div>
+  <div class="velo" id="velo"></div>
+</section>
+
+<!-- ===== CONTENUTO ===== -->
+<section class="section" id="scarica">
+  <div class="wrap">
+    <div class="kick">ANDROID · GRATIS</div>
+    <h2 class="big">Daje, scaricalo.</h2>
+    <p class="lead">Senza account, senza pagà niente. La storia va pure offline.</p>
+    <div>
+      <a class="play" href="https://play.google.com/store/apps/details?id=it.romemon.gioco" rel="noopener"><img src="img/googleplay.png" alt="Scarica Romemon su Google Play" width="524" height="158"></a>
+      <div class="presto">
+        <div><em>IN ARRIVO</em><b>Romemon su iPhone</b><span>Presto pure su App Store.</span></div>
+        <div><em>IN ARRIVO</em><b>Romemon 3D</b><span>Roma in 3D: passeggia pe' le piazze vere e scoprila da vicino.</span></div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- DESTRA: APP STORE -->
-    <div class="col">
-      <div class="plat">iPhone</div>
-      <div class="titolo">Romemon <span class="tag">PRESTO</span></div>
-      <p class="desc">L'avventura de 'na vorta: gira Roma, acchiappa i Romemon e sfida le palestre!</p>
-      <!-- Quando esce su App Store: togli class="off" e metti il link vero in href -->
-      <a class="badge off" href="#" aria-disabled="true" tabindex="-1"><img src="img/appstore.png" alt="Scarica Romemon su App Store" width="524" height="156"></a>
-      <div class="div"></div>
-      <div class="titolo">Romemon 3D <span class="tag">PRESTO</span></div>
-      <p class="desc">Roma in 3D: passeggia pe' le piazze vere e scoprila da vicino. Daje!</p>
-      <a class="badge off" href="#" aria-disabled="true" tabindex="-1"><img src="img/appstore.png" alt="Scarica Romemon su App Store" width="524" height="156"></a>
+<section class="section" id="numeri">
+  <div class="wrap">
+    <div class="kick">ER GIOCO</div>
+    <h2 class="big">Tanta roba.</h2>
+    <div class="contatori">
+      <div><b data-n="147">147</b><span>Romemon</span></div>
+      <div><b data-n="13">13</b><span>Leggendari</span></div>
+      <div><b data-n="32">32</b><span>Medaje</span></div>
+      <div><b data-n="8">8</b><span>Capitoli</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <h2 class="sep">Il gioco</h2>
-  <section class="num">
-    <div><b>147</b><span>Romemon</span></div>
-    <div><b>13</b><span>Leggendari</span></div>
-    <div><b>32</b><span>Medaglie</span></div>
-    <div><b>50+</b><span>Luoghi</span></div>
-  </section>
+<section class="section" id="roma">
+  <div class="wrap">
+    <div class="kick">ROMA VERA, GIORNO PE' GIORNO</div>
+    <h2 class="big">Come fori.</h2>
+    <div class="feat">
+      <div><h3>Ora e meteo veri</h3><p>De notte s'accendono li lampioni, er tempo cambia e in montagna la neve arriva solo d'inverno.</p></div>
+      <div><h3>Feste e sagre</h3><p>Natale de Roma, Palio de Siena, Festa dei Ceri e tante antre, ner giorno giusto.</p></div>
+      <div><h3>Tutto in romanesco</h3><p>Dialoghi, usanze e tradizioni, co' tanto affetto pe' Roma e pe' le regioni che giri.</p></div>
+      <div><h3>Amici e Arena</h3><p>Aggiungi l'amici cor codice, sfidali e sali de grado: da Tifoso a Imperatore.</p></div>
+    </div>
+  </div>
+</section>
 
-  <h2 class="sep">Roma vera, giorno per giorno</h2>
-  <section class="feat">
-    <div><h3>Ora e meteo veri</h3><p>Di notte si accendono i lampioni, il meteo cambia e in montagna la neve arriva solo d'inverno.</p></div>
-    <div><h3>Feste e sagre</h3><p>Natale de Roma, Palio di Siena, Festa dei Ceri e tante altre, nelle loro date vere.</p></div>
-    <div><h3>Tutto in romanesco</h3><p>Dialoghi, usanze e tradizioni, con tanto affetto per Roma e per le regioni che visiti.</p></div>
-    <div><h3>Gratis, senza pubblicità</h3><p>Scarichi, giochi e basta. Niente fronzoli, solo Romemon.</p></div>
-  </section>
-
-  <h2 class="sep">Dentro il gioco</h2>
-  <section class="gal" aria-label="Schermate del gioco">
-    <img src="img/s2.webp" alt="Roma" loading="lazy">
-    <img src="img/s3.webp" alt="Stadio Olimpico" loading="lazy">
-    <img src="img/s4.webp" alt="Romemon leggendari" loading="lazy">
-    <img src="img/s5.webp" alt="Appennino" loading="lazy">
-    <img src="img/s6.webp" alt="Le usanze" loading="lazy">
-    <img src="img/s7.webp" alt="L'Impero" loading="lazy">
-    <img src="img/s8.webp" alt="Romedex" loading="lazy">
-  </section>
+<section class="section" id="social">
+  <div class="wrap">
+    <div class="kick">INSTAGRAM</div>
+    <h2 class="big">Seguice.</h2>
+    <p class="lead">Romemon novi, sfide e quiz da indovinà dall'ombra.</p>
+    <div><a class="ig" href="https://www.instagram.com/romemon.game/" rel="noopener"><svg class="ig-logo" viewBox="190 190 820 820" aria-hidden="true">
+      <defs><linearGradient id="igG" x1="0.12" y1="0.18" x2="0.88" y2="0.86">
+        <stop offset="0" stop-color="#5146d9"/><stop offset=".36" stop-color="#b62aa8"/><stop offset=".6" stop-color="#f01e3e"/><stop offset=".8" stop-color="#fb8f50"/><stop offset="1" stop-color="#fec153"/></linearGradient></defs>
+      <rect x="191" y="191" width="818" height="818" rx="136" fill="url(#igG)"/>
+      <rect x="323" y="322" width="554" height="555" rx="120" fill="none" stroke="#fff" stroke-width="36"/>
+      <circle cx="600" cy="600" r="170" fill="none" stroke="#fff" stroke-width="40"/>
+      <circle cx="787" cy="414" r="31" fill="#fff"/></svg>@romemon.game</a></div>
+  </div>
+</section>
 
 </main>
-
 <footer>© Romemon · Roma nun se acchiappa in un giorno</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const QS = new URLSearchParams(location.search);
+const JUMP = QS.get('jump') ?? (QS.get('at') ? 'at' : null);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (JUMP !== null) history.scrollRestoration = 'manual';
+window.__ready = false;
+
+/* ---------- disegni generati (deterministici) ---------- */
+function rng(seed){ let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+
+function colosseoSVG(){
+  const W = 1200, H = 420, tiers = [ {y:250,h:120,n:20}, {y:150,h:100,n:20}, {y:70,h:80,n:20} ];
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2238"/><stop offset="1" stop-color="#1b1220"/></linearGradient></defs>`;
+  // profilo: lato sinistro alto, lato destro crollato
+  s += `<path d="M60 ${H} L60 70 Q600 20 900 60 L900 120 L980 150 L1010 250 L1140 280 L1140 ${H} Z" fill="url(#cg)"/>`;
+  tiers.forEach((t, ti) => {
+    for (let i = 0; i < t.n; i++){
+      const x = 80 + i * ((1080) / t.n), w = 30, top = t.y + 12, bot = t.y + t.h - 12;
+      if (ti === 2 && x > 880) continue;
+      if (ti === 1 && x > 1000) continue;
+      const lit = (i * 7 + ti * 3) % 5 === 0;
+      s += `<path d="M${x} ${bot} L${x} ${top + 14} Q${x + w / 2} ${top - 6} ${x + w} ${top + 14} L${x + w} ${bot} Z" fill="${lit ? '#ffb45a' : '#0e0910'}" opacity="${lit ? .85 : .9}"/>`;
+    }
+    s += `<rect x="60" y="${t.y + t.h - 8}" width="${ti === 2 ? 840 : 1080}" height="6" fill="#4a2c40"/>`;
+  });
+  return s + `</svg>`;
+}
+
+function silSVG(type, seed){
+  const r = rng(seed), W = 1600, H = 500;
+  const col = '#2a1a2e';
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="${col}" opacity=".88">`;
+  const hills = (amp, base) => { let d = `M0 ${H} L0 ${base}`; for (let x = 0; x <= W; x += 80) d += ` L${x} ${base - Math.sin(x / 260 + seed) * amp - r() * amp * .3}`; return `<path d="${d} L${W} ${H} Z"/>`; };
+  if (type === 'tetti'){
+    let x = 0; while (x < W){ const w = 90 + r() * 140, h = 120 + r() * 160; s += `<rect x="${x}" y="${H - h}" width="${w}" height="${h}"/><path d="M${x - 8} ${H - h} L${x + w / 2} ${H - h - 40} L${x + w + 8} ${H - h} Z"/>`; x += w + 6; }
+    s += `<path d="M1040 ${H} L1040 170 Q1140 40 1240 170 L1240 ${H} Z"/><rect x="1132" y="40" width="16" height="50"/>`;
+  } else if (type === 'fiume'){
+    s += `<rect x="0" y="330" width="${W}" height="170"/>`;
+    for (let i = 0; i < 5; i++){ const x = 120 + i * 300; s += `<path d="M${x} 330 Q${x + 130} 200 ${x + 260} 330 Z" fill="#000" opacity=".0"/>`; }
+    s += `<path d="M0 260 L${W} 260 L${W} 300 ${[...Array(5)].map((_, i) => { const x = W - i * 320; return `L${x} 300 Q${x - 160} 200 ${x - 320} 300`; }).join(' ')} L0 300 Z"/>`;
+  } else if (type === 'stadio'){
+    s += `<path d="M120 ${H} L160 260 Q800 150 1440 260 L1480 ${H} Z"/>`;
+    [260, 1340].forEach(x => { s += `<rect x="${x}" y="60" width="14" height="300"/><rect x="${x - 40}" y="40" width="94" height="40" rx="6" fill="#ffe9a8"/>`; });
+  } else if (type === 'colli'){
+    s += hills(70, 300) + `<rect x="1100" y="150" width="70" height="200"/><rect x="1090" y="130" width="90" height="26"/><path d="M1095 130 l12 -18 l12 18 l12 -18 l12 18 l12 -18 l12 18 l12 -18 l4 18z"/>`;
+  } else if (type === 'cinema'){
+    for (let i = 0; i < 4; i++){ const x = 80 + i * 380; s += `<path d="M${x} ${H} L${x} 250 Q${x + 160} 170 ${x + 320} 250 L${x + 320} ${H} Z"/>`; }
+    s += `<path d="M300 0 L420 0 L700 ${H} L560 ${H} Z" fill="#fff6d0" opacity=".12"/><path d="M1200 0 L1300 0 L1060 ${H} L940 ${H} Z" fill="#fff6d0" opacity=".1"/>`;
+  } else if (type === 'cipressi'){
+    s += hills(60, 330);
+    for (let i = 0; i < 9; i++){ const x = 80 + i * 175 + r() * 40, h = 140 + r() * 90; s += `<path d="M${x} ${330 - h} Q${x + 26} ${330 - h * .45} ${x + 16} 340 L${x - 16} 340 Q${x - 26} ${330 - h * .45} ${x} ${330 - h} Z"/>`; }
+    s += `<path d="M700 ${H} L700 230 Q790 120 880 230 L880 ${H} Z"/><rect x="782" y="120" width="16" height="30"/>`;
+  } else if (type === 'vesuvio'){
+    s += `<path d="M300 ${H} L700 140 L760 160 L820 130 L1300 ${H} Z"/><rect x="0" y="420" width="${W}" height="80"/>`;
+    s += `<path d="M760 140 Q720 70 790 40 Q840 10 900 50" stroke="#e8d8e0" stroke-width="26" fill="none" opacity=".25" stroke-linecap="round"/>`;
+  } else if (type === 'monti'){
+    s += `<path d="M0 ${H} L0 330 L260 140 L420 260 L640 60 L860 240 L1060 110 L1300 280 L1600 160 L1600 ${H} Z"/>`;
+    s += `<path d="M640 60 L590 105 L620 100 L650 118 L690 100 Z M1060 110 L1020 145 L1060 138 L1095 150 Z M260 140 L225 166 L262 160 L290 172 Z" fill="#f4eef6" opacity=".9"/>`;
+  }
+  return s + `</g></svg>`;
+}
+
+function montiSVG(){
+  return `<svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 600 L0 380 L220 230 L360 320 L560 120 L760 300 L980 170 L1200 330 L1420 210 L1600 300 L1600 600 Z" fill="#3a2a4e"/>
+    <path d="M560 120 L515 165 L548 158 L575 176 L615 160 Z M980 170 L945 202 L980 196 L1010 210 Z" fill="#f6eaf2" opacity=".85"/>
+    <path d="M0 600 L0 470 L300 360 L560 450 L860 340 L1150 460 L1400 380 L1600 440 L1600 600 Z" fill="#241a33"/></svg>`;
+}
+
+function stelle(el, n, seed){
+  const r = rng(seed); let h = '';
+  for (let i = 0; i < n; i++){ const a = (.35 + r() * .65).toFixed(2), z = r() < .15 ? 3 : 2; h += `<i style="left:${(r() * 100).toFixed(2)}%;top:${(r() * 62).toFixed(2)}%;opacity:${a};width:${z}px;height:${z}px"></i>`; }
+  el.innerHTML = h;
+}
+
+document.getElementById('colosseo').innerHTML = colosseoSVG();
+document.getElementById('monti').innerHTML = montiSVG();
+stelle(document.getElementById('stelleIntro'), 70, 3);
+stelle(document.getElementById('stelleNotte'), 160, 7);
+
+/* ---------- le otto tappe ---------- */
+const TAPPE = [
+  { n:'I',    t:'Trastevere',            p:"Ndo comincia tutto: er bar de Sor Gigi, li vicoli e la Banda de la Suburra che te sbarra la strada.", m:['piccio','sampi','pante'], s:'tetti' },
+  { n:'II',   t:'Er Tevere e er mare',   p:"Pantegane sotto li ponti, gabbiani che te fregano er panino e granchi su la spiaggia de Ostia.",   m:['panteganone','gabbianone','granciporro'], s:'fiume' },
+  { n:'III',  t:'Er Campionato de Roma', p:"Otto medaje, li capipalestra e le due curve de lo stadio. Pe' 'na vorta, insieme.",            m:['leone','sanpietrone','monetona'], s:'stadio' },
+  { n:'IV',   t:'Li Castelli',           p:"La porchetta de Ariccia, er vino bono e 'n tesoro affonnato in fonno ar lago.",                m:['porchettone','diana','navone'], s:'colli' },
+  { n:'V',    t:'Cinecittà',             p:"Ciak, se lotta! E quanno fa notte, ar Quadraro ronzano le vespe.",                               m:['ciakborg','vespone','trolley'], s:'cinema' },
+  { n:'VI',   t:'Verso Firenze',         p:"Gigli, lampredotto e 'n polipone attaccato a le secche de la Meloria.",                        m:['lampredotto','giglione','polipone'], s:'cipressi' },
+  { n:'VII',  t:"Giù pe' la Campania",   p:"Babà, sfojatelle e la sirena che da duemil'anni tiene in piedi Napoli.",                      m:['baba','partenope','sfoglia'], s:'vesuvio' },
+  { n:'VIII', t:"Su per l'Appennino",    p:"Arrosticini, orsi marsicani e 'n lupo che se fa vede solo quanno nevica.",                    m:['arrosticino','lupomaj','orsomars'], s:'monti' },
+];
+const ALT = { piccio:'Piccione', sampi:'Sampietrino', pante:'Pantegana', panteganone:'Panteganone der Tevere', gabbianone:'Gabbianone', granciporro:'Granciporro',
+  leone:'Leone der Colosseo', sanpietrone:'Sanpietrone', monetona:"Monetona d'oro", porchettone:'Porchettone', diana:'Diana de Nemi', navone:'Er Navone de Caligola',
+  ciakborg:'Ciak de Borgata', vespone:'Vespone 125', trolley:'Trolley Sperso', lampredotto:'Lampredotto', giglione:'Giglione', polipone:'Er Polipone de la Meloria',
+  baba:'Babà', partenope:'Partenope', sfoglia:'Sfogliatella', arrosticino:'Arrosticino', lupomaj:'Er Lupo de la Majella', orsomars:'Orso Marsicano' };
+const track = document.getElementById('track');
+track.innerHTML = `<div class="strada-fondo" style="position:absolute;left:0;right:0;bottom:0"></div>` + TAPPE.map((t, i) => `
+  <article class="tappa" data-i="${i}">
+    <div class="sil">${silSVG(t.s, i + 11)}</div>
+    <div class="testo"><div class="num">${t.n}</div><h3>${t.t}</h3><p>${t.p}</p></div>
+    <div class="mons">${t.m.map((k, j) => `<img src="img/mon/${k}.webp" alt="${ALT[k]}" data-speed="${[ -14, 8, 20 ][j]}">`).join('')}</div>
+  </article>`).join('');
+
+/* colori del cielo lungo la strada: dal tramonto, al giorno, di nuovo al tramonto, poi la notte */
+const SKY = [
+  ['#5a3466','#f0a050'], ['#6aa6d8','#cfe6f2'], ['#4f8cc8','#bfe0f0'], ['#7aa8cf','#f2d9a0'],
+  ['#c26a5a','#f6c27a'], ['#e48a4e','#ffd48a'], ['#7a4a86','#f08a6a'], ['#1c1230','#3a2a4e'] ];
+function hex2rgb(h){ const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function mix(a, b, t){ const A = hex2rgb(a), B = hex2rgb(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; }
+const stradaEl = document.getElementById('strada');
+function setSky(p){
+  const f = p * (SKY.length - 1), i = Math.min(SKY.length - 2, Math.floor(f)), t = f - i;
+  stradaEl.style.setProperty('--cielo-g', `linear-gradient(180deg, ${mix(SKY[i][0], SKY[i + 1][0], t)} 0%, ${mix(SKY[i][1], SKY[i + 1][1], t)} 78%)`);
+}
+setSky(0);
+
+/* wordmark carattere per carattere */
+const wm = document.getElementById('wm');
+wm.innerHTML = [...wm.textContent].map(c => `<span class="ch" aria-hidden="true"><b>${c}</b></span>`).join('');
+
+/* readout di miglio */
+const miglioTxt = document.getElementById('miglioTxt'), miglioBar = document.getElementById('miglioBar');
+let lastLabel = '';
+function readout(label, p){ if (label !== lastLabel){ miglioTxt.textContent = label; lastLabel = label; } miglioBar.style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(1) + '%'; }
+
+/* sezioni sotto il film */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); countUp(e.target); } }), { rootMargin:'0px 0px -12% 0px', threshold:.12 });
+document.querySelectorAll('.section').forEach(s => io.observe(s));
+function countUp(sec){
+  sec.querySelectorAll('[data-n]').forEach(b => {
+    const n = +b.dataset.n; if (RM || JUMP !== null){ b.textContent = n; return; }
+    const o = { v:0 }; gsap.to(o, { v:n, duration:1.6, ease:'power2.out', onUpdate:() => b.textContent = Math.round(o.v) });
+  });
+}
+
+if (RM){
+  document.documentElement.classList.add('rm');
+  document.querySelectorAll('.section').forEach(s => s.classList.add('in'));
+  window.__ready = true;
+  return;
+}
+
+/* ---------- motore ---------- */
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+if (JUMP === null){
+  lenis = new Lenis({ lerp:.09, smoothWheel:true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return; e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : id, { duration:1.6 });
+  }));
+}
+
+/* apertura: il marchio sale lettera per lettera */
+gsap.from('#wm .ch b', { yPercent:120, duration:1.1, ease:'power4.out', stagger:.06, delay:.15 });
+gsap.from('.wordmark p', { opacity:0, y:16, duration:1, ease:'power3.out', delay:.75 });
+
+gsap.set('#terra', { yPercent:102 });
+
+/* ===== 1. SCENE FISSATE (prima tutte, poi gli effetti) ===== */
+
+// INTRO
+const tlIntro = gsap.timeline({ scrollTrigger:{ trigger:'#intro', pin:true, start:'top top', end:'+=230%', scrub:1,
+  onUpdate:s => readout('ROMA', s.progress * .12) } });
+tlIntro
+  .to('.wordmark', { yPercent:-60, opacity:0, ease:'none', duration:.35 }, 0)
+  .to('#colosseo', { scale:1.9, yPercent:22, ease:'none', duration:.55 }, 0)
+  .to('.sole', { yPercent:120, opacity:.4, ease:'none', duration:.55 }, 0)
+  .fromTo('#terra', { yPercent:102 }, { yPercent:0, ease:'none', duration:.45 }, .12)
+  .to('#colosseo', { opacity:0, ease:'none', duration:.15 }, .45)
+  .to('#stelleIntro', { opacity:.0, duration:.1 }, 0)
+  .fromTo('#trio figure', { yPercent:70, opacity:0 }, { yPercent:0, opacity:1, ease:'power2.out', stagger:.08, duration:.25 }, .52)
+  .fromTo('#beatTrio', { opacity:0, y:30 }, { opacity:1, y:0, ease:'power2.out', duration:.2 }, .6)
+  .to({}, { duration:.15 });
+
+// LA STRADA
+const tappe = gsap.utils.toArray('.tappa');
+const runDist = () => (TAPPE.length - 1) * tappe[0].offsetWidth;
+const run = gsap.to(track, { x:() => -runDist(), ease:'none',
+  scrollTrigger:{ trigger:'#strada', pin:true, start:'top top', end:() => '+=' + runDist(), scrub:1, invalidateOnRefresh:true,
+    snap:{ snapTo:1 / (TAPPE.length - 1), duration:{ min:.25, max:.7 }, delay:.12, ease:'power1.inOut' },
+    onUpdate:s => { setSky(s.progress); const i = Math.min(TAPPE.length - 1, Math.round(s.progress * (TAPPE.length - 1)));
+      readout(TAPPE[i].n + ' · ' + TAPPE[i].t.toUpperCase(), .12 + s.progress * .58); } } });
+
+// NOTTE
+const tlNotte = gsap.timeline({ scrollTrigger:{ trigger:'#notte', pin:true, start:'top top', end:'+=170%', scrub:1,
+  onUpdate:s => readout('DE NOTTE', .7 + s.progress * .12) } });
+tlNotte
+  .fromTo('#beatNotte', { opacity:0, y:24 }, { opacity:1, y:0, duration:.18, ease:'power2.out' }, .02)
+  .fromTo('#legg figure', { opacity:0, scale:.72, yPercent:18 }, { opacity:1, scale:1, yPercent:0, duration:.26, ease:'power3.out', stagger:.2 }, .16)
+  .to({}, { duration:.2 });
+
+// ALBA
+const tlAlba = gsap.timeline({ scrollTrigger:{ trigger:'#alba', pin:true, start:'top top', end:'+=190%', scrub:1,
+  onUpdate:s => readout("SU LA MAJELLA", .82 + s.progress * .18) } });
+tlAlba
+  .to('#cieloAlba', { opacity:1, duration:.4, ease:'none' }, 0)
+  .fromTo('#monti', { yPercent:30 }, { yPercent:0, duration:.4, ease:'none' }, 0)
+  .fromTo('#trioAlba figure', { yPercent:80, opacity:0 }, { yPercent:0, opacity:1, duration:.25, ease:'power3.out', stagger:.1 }, .25)
+  .fromTo('#beatAlba', { opacity:0, y:24 }, { opacity:1, y:0, duration:.18, ease:'power2.out' }, .35)
+  .to({}, { duration:.12 })
+  .to('#velo', { opacity:1, duration:.12, ease:'none' });
+
+/* ===== 2. EFFETTI (dopo le scene fissate) ===== */
+tappe.forEach(t => {
+  t.querySelectorAll('.mons img').forEach(img => {
+    const k = () => innerWidth < 720 ? .5 : innerWidth < 1100 ? .8 : 1.3;
+    gsap.fromTo(img, { xPercent:() => +img.dataset.speed * k() }, { xPercent:() => -img.dataset.speed * k(), ease:'none',
+      scrollTrigger:{ trigger:t, containerAnimation:run, start:'left right', end:'right left', scrub:true } });
+  });
+  gsap.fromTo(t.querySelector('.sil'), { xPercent:6 }, { xPercent:-6, ease:'none',
+    scrollTrigger:{ trigger:t, containerAnimation:run, start:'left right', end:'right left', scrub:true } });
+  gsap.fromTo(t.querySelector('.testo'), { opacity:0, y:30 }, { opacity:1, y:0, ease:'power2.out',
+    scrollTrigger:{ trigger:t, containerAnimation:run, start:'left 70%', end:'left 25%', scrub:true } });
+});
+ScrollTrigger.create({ trigger:'#scarica', start:'top 80%', onEnter:() => readout('ROMEMON', 1), onLeaveBack:() => readout('SU LA MAJELLA', 1) });
+
+/* ---------- contratto dev + misuratore di scatti ---------- */
+const imgs = [...document.images].map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; }));
+Promise.race([Promise.all([document.fonts.ready, ...imgs]), new Promise(r => setTimeout(r, 2500))]).then(() => {
+  ScrollTrigger.refresh();
+  if (JUMP !== null){
+    let y = +JUMP || 0;
+    if (JUMP === 'at'){
+      const [id, pr] = QS.get('at').split(':'), st = ScrollTrigger.getAll().find(s => s.pin && s.trigger.id === id);
+      y = st ? st.start + (+pr || 0) * (st.end - st.start) : (document.getElementById(id)?.offsetTop || 0);
+    }
+    window.scrollTo(0, y);
+    ScrollTrigger.update();
+    ScrollTrigger.getAll().forEach(st => { if (st.animation && st.vars.scrub) st.animation.progress(st.progress); });
+    requestAnimationFrame(() => requestAnimationFrame(() => { window.__ready = true;
+      if (new URLSearchParams(location.search).has('probe')) document.title = 'PROBE ' + JSON.stringify({ y:scrollY, H:document.documentElement.scrollHeight, iw:innerWidth, ih:innerHeight,
+        pins:ScrollTrigger.getAll().filter(s => s.pin).map(s => [s.trigger.id, Math.round(s.start), Math.round(s.end)]) }); }));
+  } else window.__ready = true;
+});
+let lastT = 0, maxD = 0;
+(function meter(t){ if (lastT) maxD = Math.max(maxD, t - lastT); lastT = t; requestAnimationFrame(meter); })(0);
+setInterval(() => { window.__jankMax = maxD; maxD = 0; }, 2000);
+})();
+</script>
 </body>
 </html>
