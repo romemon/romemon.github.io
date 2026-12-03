@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Romemon — Il gioco di ruolo in romanesco</title>
-<meta name="description" content="Romemon: il gioco di ruolo in romanesco, da Trastevere all'Appennino. Oltre 140 Romemon da acchiappà. Gratis su Android.">
+<title>Romemon — Roma in romanesco</title>
+<meta name="description" content="Romemon: Roma da girà, tutta in romanesco. Acchiappa li Romemon dai vicoli fino all'EUR. Gratis su Android, senza pubblicità.">
 <meta name="theme-color" content="#140d0a">
-<meta property="og:title" content="Romemon — Il gioco di ruolo in romanesco">
-<meta property="og:description" content="Roma nun se acchiappa in un giorno. Scarica Romemon, gratis su Google Play.">
-<meta property="og:image" content="https://romemon.github.io/copertina.jpg">
+<meta property="og:title" content="Romemon — Roma in romanesco">
+<meta property="og:description" content="Roma nun se acchiappa in un giorno. Gratis su Google Play.">
+<meta property="og:image" content="https://romemon.github.io/img/3d/feature.jpg">
 <link rel="icon" href="icona.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +152,22 @@ a{color:inherit}
 .presto span{display:block;font-size:.85rem;opacity:.75}
 .presto em{display:inline-block;margin-bottom:6px;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#2a1700;background:var(--oro);border-radius:6px;padding:2px 7px}
 
-#numeri{background:#1a100b}
+.telefoni{display:flex;justify-content:center;gap:clamp(10px,2.4vw,28px);margin-top:2.2rem}
+.telefoni img{width:min(230px,28vw);height:auto;border-radius:22px;border:3px solid #f3c14b99;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 6px rgba(243,193,75,.08)}
+.telefoni img:nth-child(2){transform:translateY(-18px)}
+.feat3d{text-align:left;margin-top:2.6rem}
+#classico{background:linear-gradient(180deg,#1a100b,#16100c);min-height:auto}
+.classico{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);align-items:center;background:#20160f;border:1px solid var(--bordo);border-radius:28px;padding:clamp(22px,4vw,44px)}
+.classico .big{font-size:clamp(2.2rem,6vw,4.4rem)}
+.cl-punti{margin:1.2rem 0 1.4rem;padding-left:1.1rem;color:#f3e3c8;font-weight:500}
+.cl-punti li{margin:.35rem 0}
+.cl-punti li::marker{color:var(--oro)}
+.play-small{margin-top:0}
+.play-small img{width:min(220px,60vw)}
+.cl-schermo{display:flex;gap:12px;justify-content:center}
+.cl-schermo img{width:48%;max-width:200px;border-radius:16px;border:2px solid #f3c14b55;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+#classico .presto{grid-template-columns:1fr;max-width:340px;margin:1.6rem auto 0}
+#numeri{background:#16100c}
 .contatori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:2.2rem}
 .contatori div{border-top:1px solid var(--bordo);padding-top:14px}
 .contatori b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(2.4rem,7vw,5.4rem);line-height:1;color:var(--oro2)}
@@ -176,6 +191,9 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
 @media(max-width:720px){
   .contatori{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
   .feat,.presto{grid-template-columns:1fr}
+  .classico{grid-template-columns:1fr}
+  .telefoni img{width:30vw;border-radius:14px;border-width:2px}
+  .telefoni img:nth-child(2){transform:translateY(-10px)}
   .tappa .testo{top:12vh}
   .tappa .sil{bottom:24%;height:34%}
   .tappa .mons{gap:0;left:0;right:0}
@@ -247,7 +265,7 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
 <section class="scene" id="notte" aria-label="I leggendari">
   <div class="layer stelle" id="stelleNotte"></div>
   <div class="beat" id="beatNotte">
-    <div class="k">XIII LEGGENDARI</div>
+    <div class="k">XIV LEGGENDARI</div>
     <h2>Certi nun se fanno vede de giorno.</h2>
   </div>
   <div class="legg" id="legg">
@@ -278,14 +296,43 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
 <section class="section" id="scarica">
   <div class="wrap">
     <div class="kick">ANDROID · GRATIS</div>
-    <h2 class="big">Daje, scaricalo.</h2>
-    <p class="lead">Senza account, senza pagà niente. La storia va pure offline.</p>
+    <h2 class="big">Roma la giri davvero.</h2>
+    <p class="lead">Cammini, corri, sarti e te guardi intorno tra vicoli, piazze, fontane, er lungotevere e er mare. Niente pubblicità, niente account.</p>
+    <div class="telefoni" aria-label="Schermate di Romemon">
+      <img src="img/3d/02-trastevere.webp" alt="Romemon: Trastevere" loading="lazy" width="540" height="960">
+      <img src="img/3d/03-lotta.webp" alt="Romemon: la prima lotta" loading="lazy" width="540" height="960">
+      <img src="img/3d/07-colosseo.webp" alt="Romemon: er Colosseo" loading="lazy" width="540" height="960">
+    </div>
     <div>
-      <a class="play" href="https://play.google.com/store/apps/details?id=it.romemon.gioco" rel="noopener"><img src="img/googleplay.png" alt="Scarica Romemon su Google Play" width="524" height="158"></a>
-      <div class="presto">
-        <div><em>IN ARRIVO</em><b>Romemon su iPhone</b><span>Presto pure su App Store.</span></div>
-        <div><em>IN ARRIVO</em><b>Romemon 3D</b><span>Roma in 3D: passeggia pe' le piazze vere e scoprila da vicino.</span></div>
+      <a class="play" href="https://play.google.com/store/apps/details?id=it.romemon.gioco3d" rel="noopener"><img src="img/googleplay.png" alt="Scarica Romemon su Google Play" width="524" height="158"></a>
+    </div>
+    <div class="feat feat3d">
+      <div><h3>Roma de giorno e de notte</h3><p>Trastevere, er Colosseo, Termini, er Quadraro, Ostia, li Castelli. Er cielo cambia co' l'ora e cor meteo vero.</p></div>
+      <div><h3>Lotte dentro ar mondo</h3><p>Er selvatico sbuca e se lotta lì dove stai, in mezzo a la strada o ne l'erba alta.</p></div>
+      <div><h3>Leggendari animati</h3><p>La Bocca de la Verità, er Drago, la Maga Circe, er Navone de Caligola: ognuno co' le mosse sue.</p></div>
+      <div><h3>Er Grattacielo de l'EUR</h3><p>Pe' li campioni, co' tutta Roma sotto le vetrate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="classico">
+  <div class="wrap">
+    <div class="classico">
+      <div class="cl-testo">
+        <div class="kick">ROMEMON VINTAGE</div>
+        <h2 class="big">Come 'na vorta.</h2>
+        <p class="lead">Pe' chi è cresciuto co' le console portatili: pixel, lotte a turni, palestre e medaje, tutto in 2D come li giochi de 'na vorta. Stessa storia, stessi Romemon.</p>
+        <ul class="cl-punti">
+          <li>Amici online e Arena: da Tifoso a Imperatore</li>
+          <li>Leggero, va su ogni telefono e pure offline</li>
+          <li>Tre slot de salvataggio, separati da Romemon</li>
+        </ul>
+        <a class="play play-small" href="https://play.google.com/store/apps/details?id=it.romemon.gioco" rel="noopener"><img src="img/googleplay.png" alt="Scarica Romemon Vintage su Google Play" width="524" height="158"></a>
       </div>
+      <div class="cl-schermo"><img src="img/s2.webp" alt="Romemon Vintage: Roma" loading="lazy"><img src="img/s4.webp" alt="Romemon Vintage: i leggendari" loading="lazy"></div>
+    </div>
+    <div class="presto">
+      <div><em>IN ARRIVO</em><b>Romemon su iPhone</b><span>Presto pure su App Store.</span></div>
     </div>
   </div>
 </section>
@@ -296,7 +343,7 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
     <h2 class="big">Tanta roba.</h2>
     <div class="contatori">
       <div><b data-n="147">147</b><span>Romemon</span></div>
-      <div><b data-n="13">13</b><span>Leggendari</span></div>
+      <div><b data-n="14">14</b><span>Leggendari</span></div>
       <div><b data-n="32">32</b><span>Medaje</span></div>
       <div><b data-n="8">8</b><span>Capitoli</span></div>
     </div>
@@ -311,7 +358,7 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
       <div><h3>Ora e meteo veri</h3><p>De notte s'accendono li lampioni, er tempo cambia e in montagna la neve arriva solo d'inverno.</p></div>
       <div><h3>Feste e sagre</h3><p>Natale de Roma, Palio de Siena, Festa dei Ceri e tante antre, ner giorno giusto.</p></div>
       <div><h3>Tutto in romanesco</h3><p>Dialoghi, usanze e tradizioni, co' tanto affetto pe' Roma e pe' le regioni che giri.</p></div>
-      <div><h3>Amici e Arena</h3><p>Aggiungi l'amici cor codice, sfidali e sali de grado: da Tifoso a Imperatore.</p></div>
+      <div><h3>Gratis e senza account</h3><p>Scarichi e giochi. Niente profili da creà, li salvataggi restano sur telefono tuo.</p></div>
     </div>
   </div>
 </section>
