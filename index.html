@@ -41,6 +41,11 @@ a{color:inherit}
 .ig-mini{display:block;width:34px;height:34px;flex:none;border-radius:9px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45));transition:transform .2s var(--ease-out)}
 .ig-mini:hover{transform:translateY(-2px)}
 .ig-mini svg{width:100%;height:100%;display:block}
+.arriva{display:table;margin:1rem auto 0;padding:8px 20px;border-radius:999px;background:var(--oro);color:#2a1700;text-decoration:none;text-align:center;line-height:1.25;box-shadow:0 4px 18px rgba(243,193,75,.35);transition:transform .2s var(--ease-out)}
+.arriva:hover{transform:translateY(-2px)}
+.arriva b{display:block;font-weight:700;font-size:1rem}
+.arriva span{display:block;font-weight:600;font-size:.82rem;opacity:.85}
+@media(max-width:400px){.azioni{gap:6px}.cta-mini{padding:8px 13px}}
 .cta-mini{font-weight:700;font-size:.85rem;text-decoration:none;color:#2a1700;background:linear-gradient(180deg,var(--oro2),var(--oro));padding:8px 18px;border-radius:999px;box-shadow:0 2px 14px #f3c14b55;white-space:nowrap}
 @media(max-width:620px){.brand span{display:none}.miglio{max-width:200px}}
 
@@ -242,6 +247,7 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
       <circle cx="600" cy="600" r="170" fill="none" stroke="#fff" stroke-width="40"/>
       <circle cx="787" cy="414" r="31" fill="#fff"/></svg></a>
     <a class="cta-mini" href="#scarica">Scarica</a>
+    <div data-rete></div>
   </div>
 </header>
 
@@ -318,6 +324,7 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
     </div>
     <div>
       <a class="play" href="https://play.google.com/store/apps/details?id=it.romemon.gioco3d" rel="noopener"><img src="img/googleplay.png" alt="Scarica Romemon su Google Play" width="524" height="158"></a>
+      <a class="arriva" href="https://www.instagram.com/romemon.game/" rel="noopener"><b>Disponibile tra pochi giorni!</b><span>Segui @romemon.game pe' sapé quanno esce</span></a>
     </div>
     <div class="feat feat3d">
       <div><h3>Roma de giorno e de notte</h3><p>Trastevere, er Colosseo, Termini, er Quadraro, Ostia, li Castelli. Er cielo cambia co' l'ora e cor meteo vero.</p></div>
@@ -397,6 +404,7 @@ footer{text-align:center;font-size:.85rem;opacity:.6;padding:30px 18px 44px;back
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
+<script src="rete.js" defer></script>
 <script>
 (() => {
 'use strict';
